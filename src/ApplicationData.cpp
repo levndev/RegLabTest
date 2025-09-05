@@ -55,7 +55,7 @@ void ApplicationData::installPackage(QString filePath)
 
     connect(m_currentProcess, &QProcess::readyReadStandardOutput, [this]() {
         m_mainWindow->appendInstallationLogText(
-            QString::fromUtf8(m_currentProcess->readAllStandardOutput()));
+            QString::fromLocal8Bit(m_currentProcess->readAllStandardOutput()));
     });
 
     connect(m_currentProcess, qOverload<int, QProcess::ExitStatus>(&QProcess::finished), this,
@@ -72,7 +72,7 @@ void ApplicationData::onInstallationInput(QString input)
     input += "\r\n";
     m_mainWindow->appendInstallationLogText(input);
 
-    m_currentProcess->write(input.toUtf8());
+    m_currentProcess->write(input.toLocal8Bit());
 }
 
 void ApplicationData::onProcessFinished(int code, QProcess::ExitStatus status)
